@@ -1,5 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--
+  编辑指南
+  1. 搜索「编辑区」即可依次找到个人信息、简介、研究方向、动态、教育、论文、项目和联系信息。
+  2. lang-en 对应英文，lang-zh 对应中文。两种语言共用的内容只需修改一次。
+  3. 添加动态或论文时，复制所在列表里的一整段 <li> 到 </li>，再替换文字和链接。
+  4. 头像文件 1917.JPG 和 index.html 放在同一目录。更换文件名时一并修改下方的 src。
+  5. 修改研究方向或职务时，记得检查下面的网页描述 description。
+  6. LOGOS v1.5 英文视频为 logos-v1.5-en.mp4，中文视频为 logos-v1.5-zh.mp4。两者与 index.html 放在同一目录，动态与项目共用一个播放器。
+-->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,30 +16,44 @@
   <meta name="description" content="Mingyang Li is an Algorithm Researcher at Tongyi Lab, Alibaba Group, working on AI for Science, unified scientific foundation models, and agent training." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap" rel="stylesheet" />
   <style>
+    /* 全局字体、颜色与页面宽度 */
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Inter', 'Noto Sans SC', sans-serif; color: #333; line-height: 1.7; background: #fff; }
     a { color: #0366d6; text-decoration: none; }
     a:hover { text-decoration: underline; }
     .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; display: flex; gap: 60px; }
+
+    /* 侧栏与头像 */
     .sidebar { width: 220px; flex-shrink: 0; text-align: center; }
     .sidebar .avatar { width: 160px; height: 160px; border-radius: 50%; background: #f0f0f0; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 48px; color: #999; }
+    .sidebar .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
     .sidebar h1 { font-size: 20px; margin-bottom: 4px; }
     .sidebar .subtitle { font-size: 13px; color: #666; margin-bottom: 12px; }
     .sidebar .links { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
     .sidebar .links a { display: flex; align-items: center; gap: 6px; justify-content: center; }
+
+    /* 正文与研究方向 */
     .main { flex: 1; min-width: 0; }
     .section { margin-bottom: 36px; }
     .section h2 { font-size: 22px; font-weight: 700; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #eee; }
     .section p { margin-bottom: 10px; font-size: 15px; color: #444; }
+    .interests-title { font-size: 15px; font-weight: 600; margin: 16px 0 8px; }
     .interests { margin-top: 12px; }
     .interests li { margin-bottom: 6px; font-size: 14px; }
     .interests li strong { color: #333; }
+    .interests .detail { font-size: 13px; color: #666; }
+
+    /* 动态与教育背景 */
     .news-list { list-style: none; }
     .news-list li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid #f5f5f5; }
     .news-list li:last-child { border-bottom: none; }
     .news-date { font-weight: 600; color: #333; margin-right: 8px; }
+    .education-list { list-style: none; font-size: 14px; }
+    .education-list li { padding: 6px 0; }
+
+    /* 论文列表 */
     .pub-list { list-style: none; }
     .pub-list li { padding: 10px 0; border-bottom: 1px solid #f5f5f5; }
     .pub-list li:last-child { border-bottom: none; }
@@ -39,17 +62,52 @@
     .pub-venue { font-size: 13px; color: #888; margin-top: 2px; }
     .pub-links { margin-top: 4px; font-size: 12px; }
     .pub-links a { margin-right: 10px; padding: 2px 8px; background: #f6f8fa; border-radius: 3px; font-weight: 500; }
+
+    /* 开源项目、联系方式与页脚 */
     .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .project-card { padding: 14px; border: 1px solid #eee; border-radius: 8px; font-size: 14px; }
     .project-card:hover { border-color: #0366d6; }
     .project-card h3 { font-size: 15px; margin-bottom: 4px; }
     .project-card p { font-size: 13px; color: #666; margin: 0; }
+    .project-card .project-links { margin-top: 6px; font-size: 12px; }
+    .project-links .huggingface { color: #ff9d00; }
+    .video-link { white-space: nowrap; }
+    .video-link::before {
+      content: ""; display: inline-block; margin-right: 0.35em;
+      border-left: 0.54em solid currentColor;
+      border-top: 0.35em solid transparent; border-bottom: 0.35em solid transparent;
+    }
+    .video-link time { font-variant-numeric: tabular-nums; }
+    #contact p { font-size: 14px; }
+    footer { text-align: center; padding: 20px; font-size: 12px; color: #999; border-top: 1px solid #f0f0f0; }
+
+    /* 介绍视频在点击后加载，横屏时为播放器的标题和关闭按钮留出空间。 */
+    .video-dialog {
+      margin: auto; width: min(960px, 94vw, calc((100vh - 84px) * 16 / 9));
+      width: min(960px, 94vw, calc((100dvh - 84px) * 16 / 9));
+      max-width: 94vw; border: 0; border-radius: 12px;
+      background: #fff; color: #222; box-shadow: 0 18px 70px #0004;
+    }
+    .video-dialog::backdrop { background: rgba(12, 19, 32, 0.72); }
+    .video-dialog header { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 16px; }
+    .video-dialog h2 { font-size: 15px; font-weight: 600; }
+    .video-dialog button {
+      width: 40px; height: 40px; border: 0; border-radius: 50%;
+      background: transparent; color: #444; font-size: 24px; cursor: pointer;
+    }
+    .video-dialog button:hover { background: #f1f4f7; }
+    .video-dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    body:has(.video-dialog[open]) { overflow: hidden; }
+
+    /* 语言切换，默认英文 */
     .lang-en { display: inline; }
     .lang-zh { display: none; }
     body.zh .lang-en { display: none; }
     body.zh .lang-zh { display: inline; }
     .lang-btn { position: fixed; top: 16px; right: 20px; padding: 4px 14px; border: 1px solid #ddd; border-radius: 20px; font-size: 12px; cursor: pointer; background: #fff; z-index: 100; }
     .lang-btn:hover { border-color: #0366d6; color: #0366d6; }
+
+    /* 手机和平板布局 */
     @media (max-width: 768px) {
       .container { flex-direction: column; gap: 30px; }
       .sidebar { width: 100%; }
@@ -59,12 +117,14 @@
 </head>
 <body>
 
-  <button class="lang-btn" id="langBtn">中文</button>
+  <button type="button" class="lang-btn" id="langBtn">中文</button>
 
   <div class="container">
-    <!-- Sidebar -->
+    <!-- 编辑区 1 · 个人信息、头像与常用链接 -->
     <aside class="sidebar">
-      <div class="avatar"><img src="1917.JPG" alt="Mingyang Li" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/></div>
+      <div class="avatar">
+        <img src="1917.JPG" alt="Mingyang Li" width="160" height="160" />
+      </div>
       <h1>Mingyang Li</h1>
       <div class="subtitle">黎明洋</div>
       <div class="subtitle">
@@ -73,77 +133,178 @@
       </div>
       <div class="links">
         <a href="mailto:liyu394194596@qq.com">📧 Email</a>
-        <a href="https://scholar.google.com/citations?user=XPfw2w4AAAAJ" target="_blank">🎓 Google Scholar</a>
-        <a href="https://github.com/LOGOS-Hub" target="_blank">💻 GitHub</a>
+        <a href="https://scholar.google.com/citations?user=XPfw2w4AAAAJ" target="_blank" rel="noopener">🎓 Google Scholar</a>
+        <a href="https://github.com/LOGOS-Hub" target="_blank" rel="noopener">💻 GitHub</a>
       </div>
     </aside>
 
-    <!-- Main Content -->
     <main class="main">
 
-      <!-- About Me -->
-      <div class="section">
+      <!-- 编辑区 2 · 个人简介 -->
+      <section class="section" id="about">
         <h2><span class="lang-en">About Me</span><span class="lang-zh">关于我</span></h2>
         <p class="lang-en">
-          I am an Algorithm Researcher at Tongyi Lab, Alibaba Group. I received my M.S. degree from the Department of Automation, Tsinghua University in 2020, advised by <a href="https://www.au.tsinghua.edu.cn/info/1110/1575.htm" target="_blank">Prof. Changshui Zhang</a>. I joined Alibaba in 2023.
+          I am an Algorithm Researcher at Tongyi Lab, Alibaba Group. I received my M.S. degree from the Department of Automation, Tsinghua University in 2020, advised by <a href="https://www.au.tsinghua.edu.cn/info/1110/1575.htm" target="_blank" rel="noopener">Prof. Changshui Zhang</a>. I joined Alibaba in 2023.
         </p>
         <p class="lang-en">
           My research focuses on building unified foundation models for the natural sciences. I am particularly interested in scientific generative modeling, cross-modal representation learning, and developing scalable agent systems for complex scientific workflows.
         </p>
         <p class="lang-zh">
-          我是阿里巴巴通义实验室算法研究员。2020 年硕士毕业于清华大学自动化系，师从<a href="https://www.au.tsinghua.edu.cn/info/1110/1575.htm" target="_blank">张长水教授</a>，2023 年加入阿里巴巴。
+          我是阿里巴巴通义实验室算法研究员。2020 年硕士毕业于清华大学自动化系，师从<a href="https://www.au.tsinghua.edu.cn/info/1110/1575.htm" target="_blank" rel="noopener">张长水教授</a>，2023 年加入阿里巴巴。
         </p>
         <p class="lang-zh">
           研究兴趣集中在构建面向自然科学的统一基础模型，特别是科学生成建模、跨模态表示学习，以及面向复杂科学工作流的可扩展 Agent 系统。
         </p>
 
-        <h3 style="font-size:15px; font-weight:600; margin-top:16px; margin-bottom:8px;"><span class="lang-en">Research Interests:</span><span class="lang-zh">研究方向：</span></h3>
+        <!-- 编辑区 3 · 研究方向 -->
+        <h3 class="interests-title"><span class="lang-en">Research Interests:</span><span class="lang-zh">研究方向：</span></h3>
         <ul class="interests">
-          <li><strong>AI for Science — Unified Foundation Models</strong><br/><span style="font-size:13px;color:#666;"><span class="lang-en">Building general-purpose generative models that natively handle scientific entity within a single LLM framework.</span><span class="lang-zh">构建原生处理蛋白质、分子、反应、材料的通用生成模型，运行在统一 LLM 框架内。</span></span></li>
-          <li><strong>Scientific Agent Training</strong><br/><span style="font-size:13px;color:#666;"><span class="lang-en">Training agents with domain-specific scientific reasoning and tool-use capabilities.</span><span class="lang-zh">训练具备领域科学推理和工具调用能力的 Agent。</span></span></li>
-          <li><strong>Agent Harness Engineering</strong><br/><span style="font-size:13px;color:#666;"><span class="lang-en">Building stronger scaffolds to unlock frontier agent capabilities for scientific discovery.</span><span class="lang-zh">构建更强的脚手架以释放前沿 Agent 在科学发现中的能力。</span></span></li>
+          <li>
+            <strong>AI for Science — Unified Foundation Models</strong><br/>
+            <span class="detail">
+              <span class="lang-en">Building general-purpose generative models that natively handle scientific entity within a single LLM framework.</span>
+              <span class="lang-zh">构建原生处理蛋白质、分子、反应、材料的通用生成模型，运行在统一 LLM 框架内。</span>
+            </span>
+          </li>
+          <li>
+            <strong>Scientific Agent Training</strong><br/>
+            <span class="detail">
+              <span class="lang-en">Training agents with domain-specific scientific reasoning and tool-use capabilities.</span>
+              <span class="lang-zh">训练具备领域科学推理和工具调用能力的 Agent。</span>
+            </span>
+          </li>
+          <li>
+            <strong>Agent Harness Engineering</strong><br/>
+            <span class="detail">
+              <span class="lang-en">Building stronger scaffolds to unlock frontier agent capabilities for scientific discovery.</span>
+              <span class="lang-zh">构建更强的脚手架以释放前沿 Agent 在科学发现中的能力。</span>
+            </span>
+          </li>
         </ul>
-      </div>
+      </section>
 
-      <!-- News -->
-      <div class="section">
+      <!-- 编辑区 4 · 动态 -->
+      <section class="section" id="news">
         <h2>🔥 <span class="lang-en">News</span><span class="lang-zh">动态</span></h2>
         <ul class="news-list">
-          <li><span class="news-date">2026.06</span><span class="lang-en">LOGOS team featured in overseas interview.</span><span class="lang-zh">LOGOS 团队参加海外访谈节目。</span> [<a href="https://youtu.be/_0ns1oz3qhM?si=KUAIRQXzPkujzOSD" target="_blank">YouTube</a>] [<a href="https://tongyilab.substack.com/p/teaching-ai-a-common-language-for" target="_blank">Substack</a>] [<a href="https://x.com/i/broadcasts/1vJpPPWlEgdJE" target="_blank">X</a>] [<a href="https://www.linkedin.com/posts/alibaba-tongyi-lab_ready-to-share-01-teaching-ai-a-common-activity-7477722863358316544-jwgd" target="_blank">LinkedIn</a>]</li>
-          <li><span class="news-date">2026.06</span><span class="lang-en">Released LOGOS — a unified generative foundation model for science.</span><span class="lang-zh">发布科学语言统一模型 LOGOS。</span> [<a href="https://mp.weixin.qq.com/s/50q5uY849FKnBzk1Q04MRg" target="_blank"><span class="lang-en">WeChat</span><span class="lang-zh">公众号</span></a>]</li>
-          <li><span class="news-date">2026.06</span><span class="lang-en">LOGOS technical report released on arXiv.</span><span class="lang-zh">LOGOS 技术报告发布于 arXiv。</span></li>
-          <li><span class="news-date">2026.05</span><span class="lang-en">Caduceus accepted by SIGKDD 2026.</span><span class="lang-zh">Caduceus 被 SIGKDD 2026 接收。</span></li>
-          <li><span class="news-date">2026.01</span><span class="lang-en">DrugTrail accepted by ICLR 2026.</span><span class="lang-zh">DrugTrail 被 ICLR 2026 接收。</span></li>
-          <li><span class="news-date">2025.02</span><span class="lang-en">GENERator preprint released.</span><span class="lang-zh">GENERator 预印本发布。</span></li>
+          <li>
+            <span class="news-date">2026.12</span>
+            <span class="lang-en">Released LOGOS v1.5 — One Model for All</span>
+            <span class="lang-zh">发布 LOGOS v1.5 — One Model for All</span>
+            [<a href="https://huggingface.co/LOGOS-Hub/LOGOSv1.5" target="_blank" rel="noopener">Hugging Face</a>]
+            [<a href="https://mp.weixin.qq.com/s/ugOy6FwGOQ_PzlkdIaAfww" target="_blank" rel="noopener"><span class="lang-en">WeChat</span><span class="lang-zh">公众号</span></a>]
+            <span class="lang-en">[<a class="video-link" href="logos-v1.5-en.mp4" aria-haspopup="dialog">Intro video</a>]</span>
+            <span class="lang-zh">[<a class="video-link" href="logos-v1.5-zh.mp4" aria-haspopup="dialog">介绍视频</a>]</span>
+          </li>
+          <li>
+            <span class="news-date">2026.12</span>
+            <span class="lang-en">LOGOS v1.5 technical report released on arXiv.</span>
+            <span class="lang-zh">LOGOS v1.5 技术报告发布于 arXiv。</span>
+            [<a href="https://arxiv.org/abs/2612.37338" target="_blank" rel="noopener"><span class="lang-en">Paper</span><span class="lang-zh">论文</span></a>]
+          </li>
+          <li>
+            <span class="news-date">2026.12</span>
+            <span class="lang-en">Our paper on how PPO critics learn was accepted to ICLR 2027.</span>
+            <span class="lang-zh">ICLR 2027 录用了我们关于 PPO 中 Critic 学习机制的论文。</span>
+          </li>
+          <li>
+            <span class="news-date">2026.06</span>
+            <span class="lang-en">LOGOS team featured in overseas interview.</span>
+            <span class="lang-zh">LOGOS 团队参加海外访谈节目。</span>
+            [<a href="https://youtu.be/_0ns1oz3qhM?si=KUAIRQXzPkujzOSD" target="_blank" rel="noopener">YouTube</a>]
+            [<a href="https://tongyilab.substack.com/p/teaching-ai-a-common-language-for" target="_blank" rel="noopener">Substack</a>]
+            [<a href="https://x.com/i/broadcasts/1vJpPPWlEgdJE" target="_blank" rel="noopener">X</a>]
+            [<a href="https://www.linkedin.com/posts/alibaba-tongyi-lab_ready-to-share-01-teaching-ai-a-common-activity-7477722863358316544-jwgd" target="_blank" rel="noopener">LinkedIn</a>]
+          </li>
+          <li>
+            <span class="news-date">2026.06</span>
+            <span class="lang-en">Released LOGOS v1 — a unified generative foundation model for science.</span>
+            <span class="lang-zh">发布科学语言统一模型 LOGOS v1。</span>
+            [<a href="https://mp.weixin.qq.com/s/50q5uY849FKnBzk1Q04MRg" target="_blank" rel="noopener"><span class="lang-en">WeChat</span><span class="lang-zh">公众号</span></a>]
+          </li>
+          <li>
+            <span class="news-date">2026.06</span>
+            <span class="lang-en">LOGOS v1 technical report released on arXiv.</span>
+            <span class="lang-zh">LOGOS v1 技术报告发布于 arXiv。</span>
+            [<a href="https://arxiv.org/abs/2606.16905" target="_blank" rel="noopener"><span class="lang-en">Paper</span><span class="lang-zh">论文</span></a>]
+          </li>
+          <li>
+            <span class="news-date">2026.05</span>
+            <span class="lang-en">Caduceus accepted by SIGKDD 2026.</span>
+            <span class="lang-zh">Caduceus 被 SIGKDD 2026 接收。</span>
+          </li>
+          <li>
+            <span class="news-date">2026.01</span>
+            <span class="lang-en">DrugTrail accepted by ICLR 2026.</span>
+            <span class="lang-zh">DrugTrail 被 ICLR 2026 接收。</span>
+          </li>
+          <li>
+            <span class="news-date">2025.02</span>
+            <span class="lang-en">GENERator preprint released.</span>
+            <span class="lang-zh">GENERator 预印本发布。</span>
+          </li>
         </ul>
-      </div>
+      </section>
 
-      <!-- Education -->
-      <div class="section">
+      <!-- 编辑区 5 · 教育背景 -->
+      <section class="section" id="education">
         <h2>📖 <span class="lang-en">Education</span><span class="lang-zh">教育背景</span></h2>
-        <ul style="list-style:none; font-size:14px;">
-          <li style="padding:6px 0;"><strong>2017 - 2020</strong> ｜ <span class="lang-en">M.S., Department of Automation, Tsinghua University — Pattern Recognition & Intelligent Systems (Advisor: Prof. Changshui Zhang)</span><span class="lang-zh">清华大学 自动化系 模式识别与智能系统 硕士（导师：张长水教授）</span></li>
-          <li style="padding:6px 0;"><strong>2013 - 2017</strong> ｜ <span class="lang-en">B.E., School of Automation Science and Electrical Engineering, Beihang University — Control Science and Engineering</span><span class="lang-zh">北京航空航天大学 自动化科学与电气工程学院 控制科学与工程 本科</span></li>
+        <ul class="education-list">
+          <li>
+            <strong>2017 - 2020</strong> ｜
+            <span class="lang-en">M.S., Department of Automation, Tsinghua University — Pattern Recognition &amp; Intelligent Systems (Advisor: Prof. Changshui Zhang)</span>
+            <span class="lang-zh">清华大学 自动化系 模式识别与智能系统 硕士（导师：张长水教授）</span>
+          </li>
+          <li>
+            <strong>2013 - 2017</strong> ｜
+            <span class="lang-en">B.E., School of Automation Science and Electrical Engineering, Beihang University — Control Science and Engineering</span>
+            <span class="lang-zh">北京航空航天大学 自动化科学与电气工程学院 控制科学与工程 本科</span>
+          </li>
         </ul>
-      </div>
+      </section>
 
-      <!-- Selected Publications -->
-      <div class="section">
+      <!-- 编辑区 6 · 代表性论文 -->
+      <section class="section" id="publications">
         <h2>📝 <span class="lang-en">Selected Publications</span><span class="lang-zh">代表性论文</span></h2>
         <ul class="pub-list">
+
+          <li>
+            <div class="pub-title">LOGOS v1.5: Integrating Scientific and Natural Languages in a Unified Foundation Model</div>
+            <div class="pub-authors">Y Liu, M Li, K Fu, Y Yao, Y He, H Bian, Y Dong, B Su, JR Wen, J Ye, Z Wang</div>
+            <div class="pub-venue">arXiv preprint arXiv:2612.37338, 2026</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2612.37338" target="_blank" rel="noopener">Paper</a>
+              <a href="https://github.com/LOGOS-Hub/LOGOS-v1.5" target="_blank" rel="noopener">Code</a>
+            </div>
+          </li>
 
           <li>
             <div class="pub-title">Speaking the Language of Science: Toward a General-Purpose Generative Foundation Model for the Natural Sciences</div>
             <div class="pub-authors">M Li, Y Liu, J Ye, B Su, JR Wen, Z Wang</div>
             <div class="pub-venue">arXiv preprint arXiv:2606.16905, 2026</div>
-            <div class="pub-links"><a href="https://arxiv.org/abs/2606.16905" target="_blank">Paper</a><a href="https://github.com/LOGOS-Hub/LOGOS" target="_blank">Code</a></div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2606.16905" target="_blank" rel="noopener">Paper</a>
+              <a href="https://github.com/LOGOS-Hub/LOGOS" target="_blank" rel="noopener">Code</a>
+            </div>
           </li>
 
           <li>
             <div class="pub-title">GENERator: A Long-Context Generative Genomic Foundation Model</div>
             <div class="pub-authors">W Wu, Q Li, Y Zhang, Z Zhan, R Chen, M Li, K Fu, J Qi, Y Bao, C Wang, ...</div>
             <div class="pub-venue">arXiv preprint arXiv:2502.07272, 2025</div>
-            <div class="pub-links"><a href="https://arxiv.org/abs/2502.07272" target="_blank">Paper</a><a href="https://github.com/GenerTeam/GENERator" target="_blank">Code</a></div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2502.07272" target="_blank" rel="noopener">Paper</a>
+              <a href="https://github.com/GenerTeam/GENERator" target="_blank" rel="noopener">Code</a>
+            </div>
+          </li>
+
+          <li>
+            <div class="pub-title">Revealing the Emergent Learning Mechanisms of Critic Models in PPO for LLM Reinforcement Learning</div>
+            <div class="pub-authors">Y Dong, K Fu, X Yang, Y Liu, M Li, L Shao, Z Wang</div>
+            <div class="pub-venue">ICLR 2027</div>
+            <div class="pub-links">
+              <a href="https://openreview.net/forum?id=rLVmGSzgNZ" target="_blank" rel="noopener">OpenReview</a>
+            </div>
           </li>
 
           <li>
@@ -174,7 +335,10 @@
             <div class="pub-title">A Generalist Cross-Domain Molecular Learning Framework for Structure-Based Drug Discovery</div>
             <div class="pub-authors">Y Zhu, M Li, J Liu, K Fu, J Wu, Q Li, M Yin, J Ye, J Wu, Z Wang</div>
             <div class="pub-venue">arXiv preprint arXiv:2503.04362, 2025</div>
-            <div class="pub-links"><a href="https://arxiv.org/abs/2503.04362" target="_blank">Paper</a><a href="https://github.com/violet-sto/BIT-Dev" target="_blank">Code</a></div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2503.04362" target="_blank" rel="noopener">Paper</a>
+              <a href="https://github.com/violet-sto/BIT-Dev" target="_blank" rel="noopener">Code</a>
+            </div>
           </li>
 
           <li>
@@ -196,55 +360,121 @@
           </li>
 
         </ul>
-      </div>
+      </section>
 
-      <!-- Projects -->
-      <div class="section">
+      <!-- 编辑区 7 · 开源项目 -->
+      <section class="section" id="projects">
         <h2>💻 <span class="lang-en">Projects</span><span class="lang-zh">开源项目</span></h2>
         <div class="project-grid">
-          <div class="project-card" style="display:flex; flex-direction:column;">
-            <h3>LOGOS</h3>
-            <p><span class="lang-en">Multi-domain generative foundation model for science.</span><span class="lang-zh">面向自然科学的跨领域生成基础模型。</span></p>
-            <p style="margin-top:6px;font-size:12px;">
-              <a href="https://github.com/LOGOS-Hub/LOGOS" target="_blank">GitHub</a> ·
-              <a href="https://huggingface.co/LOGOS-Hub" target="_blank" style="color:#ff9d00;">HuggingFace</a>
+          <div class="project-card">
+            <h3>LOGOS v1.5</h3>
+            <p>
+              <span class="lang-en">A unified foundation model for scientific sequences and natural language.</span>
+              <span class="lang-zh">统一建模科学序列与自然语言的基础模型。</span>
+            </p>
+            <p class="project-links">
+              <a href="https://github.com/LOGOS-Hub/LOGOS-v1.5" target="_blank" rel="noopener">GitHub</a> ·
+              <a href="https://huggingface.co/LOGOS-Hub/LOGOSv1.5" target="_blank" rel="noopener" class="huggingface">HuggingFace</a>
+              <span class="lang-en"> · <a class="video-link" href="logos-v1.5-en.mp4" aria-haspopup="dialog">Intro video <time datetime="PT1M12S">1:12</time></a></span>
+              <span class="lang-zh"> · <a class="video-link" href="logos-v1.5-zh.mp4" aria-haspopup="dialog">介绍视频 <time datetime="PT1M12S">1:12</time></a></span>
             </p>
           </div>
-          <a href="https://github.com/GenerTeam/GENERator" target="_blank" class="project-card">
+          <div class="project-card">
+            <h3>LOGOS v1</h3>
+            <p>
+              <span class="lang-en">Multi-domain generative foundation model for science.</span>
+              <span class="lang-zh">面向自然科学的跨领域生成基础模型。</span>
+            </p>
+            <p class="project-links">
+              <a href="https://github.com/LOGOS-Hub/LOGOS" target="_blank" rel="noopener">GitHub</a> ·
+              <a href="https://huggingface.co/LOGOS-Hub" target="_blank" rel="noopener" class="huggingface">HuggingFace</a>
+            </p>
+          </div>
+          <a href="https://github.com/GenerTeam/GENERator" target="_blank" rel="noopener" class="project-card">
             <h3>GENERator</h3>
-            <p><span class="lang-en">Long-context generative genomic foundation model.</span><span class="lang-zh">长上下文生成式基因组基础模型。</span></p>
+            <p>
+              <span class="lang-en">Long-context generative genomic foundation model.</span>
+              <span class="lang-zh">长上下文生成式基因组基础模型。</span>
+            </p>
           </a>
-          <a href="https://github.com/violet-sto/BIT-Dev" target="_blank" class="project-card">
+          <a href="https://github.com/violet-sto/BIT-Dev" target="_blank" rel="noopener" class="project-card">
             <h3>BiT</h3>
-            <p><span class="lang-en">Cross-domain molecular learning for drug discovery.</span><span class="lang-zh">面向药物发现的跨域分子学习框架。</span></p>
+            <p>
+              <span class="lang-en">Cross-domain molecular learning for drug discovery.</span>
+              <span class="lang-zh">面向药物发现的跨域分子学习框架。</span>
+            </p>
           </a>
         </div>
-      </div>
+      </section>
 
-      <!-- Contact -->
-      <div class="section">
+      <!-- 编辑区 8 · 联系方式 -->
+      <section class="section" id="contact">
         <h2>📮 <span class="lang-en">Contact</span><span class="lang-zh">联系</span></h2>
-        <p style="font-size:14px;">
+        <p>
           <span class="lang-en">Feel free to reach out for collaborations or discussions.</span>
           <span class="lang-zh">欢迎就合作与研究问题联系交流。</span>
         </p>
-        <p style="font-size:14px;">
+        <p>
           📧 <a href="mailto:liyu394194596@qq.com">liyu394194596@qq.com</a>
         </p>
-      </div>
+      </section>
 
     </main>
   </div>
 
-  <footer style="text-align:center; padding:20px; font-size:12px; color:#999; border-top:1px solid #f0f0f0;">
+  <footer>
     &copy; 2026 Mingyang Li
   </footer>
 
+  <dialog id="introVideo" class="video-dialog" aria-labelledby="introTitle">
+    <header>
+      <h2 id="introTitle"><span class="lang-en">LOGOS v1.5 English Intro Video</span><span class="lang-zh">LOGOS v1.5 中文介绍视频</span></h2>
+      <form method="dialog"><button type="submit" aria-label="Close video">×</button></form>
+    </header>
+    <video controls playsinline preload="none" aria-labelledby="introTitle"></video>
+  </dialog>
+
   <script>
+    // 单独移动 HTML 后，如果本地缺少头像，尝试读取原站的图片。
+    const avatar = document.querySelector('.avatar img');
+    if (location.protocol === 'file:') {
+      function useOnlinePhoto() {
+        avatar.removeEventListener('error', useOnlinePhoto);
+        avatar.src = 'https://lmyang1995.github.io/1917.JPG';
+      }
+      if (avatar.complete && !avatar.naturalWidth) useOnlinePhoto();
+      else avatar.addEventListener('error', useOnlinePhoto, { once: true });
+    }
+
+    // 只有点击视频入口才设置视频地址。浏览器不支持弹窗时，链接直接打开 MP4。
+    const intro = document.getElementById('introVideo');
+    const player = intro.querySelector('video');
+    if (typeof intro.showModal === 'function') {
+      document.querySelectorAll('.video-link').forEach(link => {
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          if (player.src !== link.href) player.src = link.href;
+          intro.showModal();
+          player.play().catch(() => {
+            // 若浏览器限制自动播放，仍可通过原生控件手动播放。
+          });
+        });
+      });
+      intro.addEventListener('close', () => player.pause());
+      intro.addEventListener('click', event => {
+        if (event.target === intro) intro.close();
+      });
+    }
+
+    // 在中文和英文之间切换。
     const btn = document.getElementById('langBtn');
     btn.addEventListener('click', () => {
       document.body.classList.toggle('zh');
-      btn.textContent = document.body.classList.contains('zh') ? 'EN' : '中文';
+      const isChinese = document.body.classList.contains('zh');
+      document.documentElement.lang = isChinese ? 'zh-CN' : 'en';
+      intro.querySelector('button').setAttribute('aria-label', isChinese ? '关闭视频' : 'Close video');
+      btn.textContent = isChinese ? 'EN' : '中文';
     });
   </script>
 </body>
